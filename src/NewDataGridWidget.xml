@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<widget
+    id="com.lxpantos.newdatagridwidget.NewDataGridWidget"
+    pluginWidget="true"
+    needsEntityContext="true"
+    offlineCapable="true"
+    supportedPlatform="Web"
+    xmlns="http://www.mendix.com/widget/1.0/"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd"
+>
+    <name>New Data Grid Widget</name>
+    <description>New Data Grid Widget</description>
+    <icon />
+    <properties>
+        <propertyGroup caption="General">
+            <property key="gridId" type="textTemplate">
+                <caption>Grid ID</caption>
+                <description>ID of Grid</description>
+            </property>
+
+            <property key="uniqueValue" type="textTemplate" required="false">
+                <caption>Unique Value</caption>
+                <description>Unique Value of Row</description>
+            </property>
+
+            <property key="columnTypeEnum" type="enumeration" defaultValue="TENDER">
+                <caption>Column Type</caption>
+                <description>Choose column type</description>
+                <enumerationValues>
+                    <enumerationValue key="TENDER">TENDER</enumerationValue>
+                    <enumerationValue key="FREIGHT">FREIGHT</enumerationValue>
+                    <enumerationValue key="TENDERV2">TENDERV2</enumerationValue>
+                    <enumerationValue key="TENDER_IMPORT">Import Standard Freight</enumerationValue>
+                    <enumerationValue key="TENDER_IMPORT_V2">Import Standard Freight V2</enumerationValue>
+                    <enumerationValue key="CPS_PICKUP">CPS_PICKUP</enumerationValue>
+                </enumerationValues>
+            </property>
+
+            <property key="columnNameEnum" type="enumeration" defaultValue="AIR">
+                <caption>Column Name</caption>
+                <description>Choose column name</description>
+                <enumerationValues>
+                    <enumerationValue key="AIR">AIR_STAGE1</enumerationValue>
+                    <enumerationValue key="AIR_SECOND_SECTION">AIR_STAGE2</enumerationValue>
+                    <enumerationValue key="AIR_THIRD_SECTION">AIR_STAGE3</enumerationValue>
+                    <enumerationValue key="OCEAN">OCEAN_STAGE1</enumerationValue>
+                    <enumerationValue key="OCEAN_SECOND_SECTION">OCEAN_STAGE2</enumerationValue>
+                    <enumerationValue key="OCEAN_THIRD_SECTION">OCEAN_STAGE3</enumerationValue>
+                    <enumerationValue key="LOCAL_TARIFF">LOCAL_TARIFF</enumerationValue>
+                    <enumerationValue key="DRAYAGE">DRAYAGE</enumerationValue>
+                    <enumerationValue key="FTL_LTL">FTL/LTL</enumerationValue>
+                    <enumerationValue key="RAIL">RAIL</enumerationValue>
+                    <enumerationValue key="RAIL_OCEAN">RAIL_OCEAN_STAGE1</enumerationValue>
+                    <enumerationValue key="RAIL_OCEAN_SECOND_SECTION">RAIL_OCEAN_STAGE2</enumerationValue>
+                    <enumerationValue key="RAIL_OCEAN_THIRD_SECTION">RAIL_OCEAN_STAGE3</enumerationValue>
+                    <enumerationValue key="RAIL_DP">RAIL_DP</enumerationValue>
+                    <enumerationValue key="RAIL_SOC">RAIL_SOC</enumerationValue>
+                    <enumerationValue key="WAREHOUSE">WAREHOUSE</enumerationValue>
+                    <enumerationValue key="EXPRESS">EXPRESS</enumerationValue>
+                    <enumerationValue key="LMD_INSTALLATION">LMD/INSTALLATION</enumerationValue>
+                    <enumerationValue key="BULK">BULK_STAGE1</enumerationValue>
+                    <enumerationValue key="BULK_SECOND_SECTION">BULK_STAGE2</enumerationValue>
+                    <enumerationValue key="BULK_THIRD_SECTION">BULK_STAGE3</enumerationValue>
+                    <enumerationValue key="ETC">ETC</enumerationValue>
+                    <enumerationValue key="LCL">LCL_STAGE1</enumerationValue>
+                    <enumerationValue key="LCL_SECOND_SECTION">LCL_STAGE2</enumerationValue>
+                    <enumerationValue key="LCL_THIRD_SECTION">LCL_STAGE3</enumerationValue>
+                    <enumerationValue key="FREETIME">FREETIME</enumerationValue>
+                    <enumerationValue key="AIR_CHINA">AIR_CHINA</enumerationValue>
+                    <enumerationValue key="AIR_CSP">AIR_CSP</enumerationValue>
+                    <enumerationValue key="TRUCKING_CONTAINER">TRUCKING_CONTAINER</enumerationValue>
+                    <enumerationValue key="TRUCKING_AIR">TRUCKING_AIR</enumerationValue>
+                    <enumerationValue key="TRUCKING_CARGO">TRUCKING_CARGO</enumerationValue>
+                </enumerationValues>
+            </property>
+
+            <property key="showRowCheck" type="enumeration" defaultValue="no">
+                <caption>Row CheckBox</caption>
+                <description>Show Row CheckBox</description>
+                <enumerationValues>
+                    <enumerationValue key="yes">YES</enumerationValue>
+                    <enumerationValue key="no">NO</enumerationValue>
+                </enumerationValues>
+            </property>
+
+            <property key="showRowNumber" type="enumeration" defaultValue="no">
+                <caption>Row Number</caption>
+                <description>Show Row Number</description>
+                <enumerationValues>
+                    <enumerationValue key="yes">YES</enumerationValue>
+                    <enumerationValue key="no">NO</enumerationValue>
+                </enumerationValues>
+            </property>
+
+            <property key="onlyAllowOneSelection" type="enumeration" defaultValue="no">
+                <caption>Only allow one selection</caption>
+                <description>Only allow one selection</description>
+                <enumerationValues>
+                    <enumerationValue key="yes">YES</enumerationValue>
+                    <enumerationValue key="no">NO</enumerationValue>
+                </enumerationValues>
+            </property>
+
+            <property
+                key="dataList"
+                type="datasource"
+                isList="true"
+                required="false"
+                defaultType="Database"
+                defaultValue="ColumnManagement.Data"
+            >
+                <caption>Data List</caption>
+                <description>List of datas</description>
+            </property>
+
+            <property key="Data" type="attribute" dataSource="dataList" required="false">
+                <caption>JSON Data Column</caption>
+                <description>JSON Data Column</description>
+                <attributeTypes>
+                    <attributeType name="String" />
+                </attributeTypes>
+            </property>
+
+            <property key="UniqueRowValue" type="attribute" dataSource="dataList" required="false">
+                <caption>UniqueRowValue Column</caption>
+                <description>UniqueRowValue</description>
+                <attributeTypes>
+                    <attributeType name="String" />
+                </attributeTypes>
+            </property>
+
+            <property key="DataId" type="attribute" dataSource="dataList" required="false">
+                <caption>DataId Column</caption>
+                <description>DataId</description>
+                <attributeTypes>
+                    <attributeType name="AutoNumber" />
+                    <attributeType name="Integer" />
+                </attributeTypes>
+            </property>
+
+            <property key="OppId" type="textTemplate" required="false">
+                <caption>Opportunity Id</caption>
+                <description>Opportunity ID</description>
+            </property>
+
+            <property key="gridHeight" type="textTemplate" required="false">
+                <caption>Grid Height</caption>
+                <description>Height of Grid</description>
+            </property>
+
+            <property key="gridAutoHeight" type="enumeration" defaultValue="no">
+                <caption>Auto Height</caption>
+                <description>Auto Height</description>
+                <enumerationValues>
+                    <enumerationValue key="yes">YES</enumerationValue>
+                    <enumerationValue key="no">NO</enumerationValue>
+                </enumerationValues>
+            </property>
+
+            <property key="excludedColumns" type="textTemplate" required="false">
+                <caption>Excluded Columns</caption>
+                <description>Excluded Columns</description>
+            </property>
+
+            <property key="allowEditableColumnCodes" type="textTemplate" required="false">
+                <caption>Allow Editable Column Codes</caption>
+                <description>Comma separated column codes to allow editing (empty = allow all)</description>
+            </property>
+            <property key="blockEditableColumnCodes" type="textTemplate" required="false">
+                <caption>Block Editable Column Codes</caption>
+                <description>Comma separated column codes to block editing (ignored when allow list is set)</description>
+            </property>
+
+            <property key="isReadOnly" type="expression" required="false" defaultValue="false">
+                <caption>Is Read Only Grid</caption>
+                <description>Is Read Only Grid</description>
+                <returnType type="Boolean" />
+            </property>
+
+            <property key="commentAction" type="action" required="false">
+                <caption>Comment click action</caption>
+                <description>Comment click action</description>
+            </property>
+
+            <property key="onCheckedAction" type="action" required="false">
+                <caption>On checked action</caption>
+                <description>On checked action</description>
+            </property>
+
+            <property key="checkedLaneIds" type="textTemplate" required="false">
+                <caption>Checked RFQ Lane IDs</caption>
+                <description>Comma separated RFQ_LANID 값 리스트</description>
+            </property>
+
+            <property key="showDetailBtn" type="expression" required="false" defaultValue="false">
+                <caption>Show Detail Button</caption>
+                <description>Show Detail Button</description>
+                <returnType type="Boolean" />
+            </property>
+
+            <property key="onDetailClick" type="action" required="false">
+                <caption>On detail click action</caption>
+                <description>On detail click action</description>
+            </property>
+
+            <property key="onInputActions" type="object" isList="true" required="false">
+                <caption>On value change actions</caption>
+                <description />
+                <properties>
+                    <propertyGroup caption="Action item">
+                        <property key="columnCode" type="string">
+                            <caption>Target column code</caption>
+                            <description />
+                        </property>
+                        <property key="targetGridId" type="string" required="false">
+                            <caption>Target grid ID</caption>
+                            <description />
+                        </property>
+                    </propertyGroup>
+                </properties>
+            </property>
+        </propertyGroup>
+    </properties>
+</widget>
